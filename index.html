@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowTube Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <main class="shell">
+      <section class="runtime-banner hidden" id="runtime-banner">
+        <div>
+          <p class="eyebrow">Run mode</p>
+          <h2 id="runtime-title">Backend instructions</h2>
+          <p class="section-copy" id="runtime-copy">
+            Start the server to use generation, saved automations, and live
+            integration checks.
+          </p>
+        </div>
+        <div class="runtime-actions">
+          <code>cp .env.example .env</code>
+          <code>npm start</code>
+          <code>http://localhost:3000</code>
+        </div>
+      </section>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YouTube automation, without the chaos</p>
+          <h1>Run your content workflow from one studio.</h1>
+          <p class="hero-text">
+            This version upgrades the MVP into a real starter app with a
+            backend, persistent saved automations, live integration status, and
+            OpenAI-ready content generation.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary" data-scroll-target="planner">
+              Generate a workflow
+            </button>
+            <button class="ghost" data-scroll-target="integrations">
+              Check integrations
+            </button>
+            <button class="ghost" data-scroll-target="api-setup">
+              Setup instructions
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="metric-card">
+            <span>Server mode</span>
+            <strong id="server-mode">Starting up</strong>
+            <p id="server-mode-copy">
+              Reading backend configuration and integration readiness.
+            </p>
+          </div>
+
+          <div class="metric-grid">
+            <article>
+              <span>Saved automations</span>
+              <strong id="automation-count">0</strong>
+            </article>
+            <article>
+              <span>Live AI generation</span>
+              <strong id="generation-mode">Offline fallback</strong>
+            </article>
+            <article>
+              <span>OpenAI</span>
+              <strong id="openai-state">Checking</strong>
+            </article>
+            <article>
+              <span>YouTube setup</span>
+              <strong id="youtube-state">Checking</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="integrations">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Connections</p>
+            <h2>Integration readiness</h2>
+          </div>
+          <button class="secondary" id="refresh-status" type="button">
+            Refresh status
+          </button>
+        </div>
+
+        <div id="integration-grid" class="integration-grid">
+          <article class="integration-card loading-card">
+            Loading backend integration status...
+          </article>
+        </div>
+
+        <div class="channel-panel" id="channel-panel">
+          <article class="channel-card">
+            <div class="pill-row">
+              <span class="status-pill missing" id="channel-connection-pill">Not connected</span>
+              <span class="pill subtle">YouTube channel</span>
+            </div>
+            <h3 id="channel-name">No connected channel yet</h3>
+            <p class="integration-meta" id="channel-summary">
+              Connect a YouTube channel through Google OAuth to let the app read
+              channel details and prepare for future upload automation.
+            </p>
+            <div class="channel-metrics" id="channel-metrics">
+              <div>
+                <span>Subscribers</span>
+                <strong>--</strong>
+              </div>
+              <div>
+                <span>Videos</span>
+                <strong>--</strong>
+              </div>
+              <div>
+                <span>Views</span>
+                <strong>--</strong>
+              </div>
+            </div>
+            <div class="link-row" id="channel-actions">
+              <a class="action-link disabled-link" id="connect-channel-link" href="#">
+                Connect YouTube channel
+              </a>
+              <button class="secondary" id="refresh-channel" type="button">
+                Refresh channel
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="planner">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Workflow planner</p>
+            <h2>Generate a production system with the backend</h2>
+          </div>
+          <p class="section-copy">
+            If <code>OPENAI_API_KEY</code> is configured, generation runs live
+            on the server. Otherwise the app falls back to a local planner.
+          </p>
+        </div>
+
+        <div class="planner-grid">
+          <form class="planner-form" id="workflow-form">
+            <label>
+              Channel niche
+              <input
+                type="text"
+                id="niche"
+                name="niche"
+                placeholder="AI tools for entrepreneurs"
+                required
+              />
+            </label>
+
+            <label>
+              Target audience
+              <input
+                type="text"
+                id="audience"
+                name="audience"
+                placeholder="Busy founders who want leverage"
+                required
+              />
+            </label>
+
+            <label>
+              Core video idea
+              <textarea
+                id="idea"
+                name="idea"
+                rows="4"
+                placeholder="A weekly series breaking down one automation workflow with real examples."
+                required
+              ></textarea>
+            </label>
+
+            <label>
+              Automation style
+              <select id="template" name="template">
+                <option value="content-engine">Content Engine</option>
+                <option value="faceless-channel">Faceless Channel</option>
+                <option value="personal-brand">Personal Brand</option>
+                <option value="clip-factory">Clip Factory</option>
+              </select>
+            </label>
+
+            <label>
+              Primary goal
+              <input
+                type="text"
+                id="goal"
+                name="goal"
+                placeholder="Grow weekly output without burning out"
+              />
+            </label>
+
+            <button class="primary" id="generate-button" type="submit">
+              Generate automation plan
+            </button>
+            <p class="form-note" id="planner-feedback">
+              The backend will return a full workflow plan and prompt pack.
+            </p>
+          </form>
+
+          <div class="plan-output">
+            <div class="plan-intro">
+              <div class="pill-row">
+                <span class="pill">Generated workflow</span>
+                <span class="pill subtle" id="plan-source">Waiting</span>
+              </div>
+              <h3 id="plan-title">Start with a niche and one video concept</h3>
+              <p id="plan-summary">
+                Your backend-generated workflow will appear here with angles,
+                automation stages, asset prompts, and a publish rhythm.
+              </p>
+            </div>
+
+            <div class="output-columns">
+              <article class="output-card">
+                <h4>Video angles</h4>
+                <ul id="angles-list" class="stack-list empty-state">
+                  <li>No plan generated yet.</li>
+                </ul>
+              </article>
+
+              <article class="output-card">
+                <h4>Automation pipeline</h4>
+                <ul id="pipeline-list" class="stack-list empty-state">
+                  <li>Your production stages will appear here.</li>
+                </ul>
+              </article>
+
+              <article class="output-card">
+                <h4>Asset pack</h4>
+                <ul id="assets-list" class="stack-list empty-state">
+                  <li>Titles, hooks, script notes, and packaging assets land here.</li>
+                </ul>
+              </article>
+
+              <article class="output-card">
+                <h4>Prompt pack</h4>
+                <ul id="prompts-list" class="stack-list empty-state">
+                  <li>Server-generated prompts will appear here.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="schedule-card">
+              <div>
+                <span class="pill subtle">Publishing cadence</span>
+                <h4 id="schedule-title">No schedule built yet</h4>
+              </div>
+              <div class="schedule-strip" id="schedule-strip"></div>
+            </div>
+
+            <div class="next-steps-card">
+              <h4>Next steps</h4>
+              <ul id="next-steps-list" class="stack-list empty-state">
+                <li>Generate a workflow to see execution guidance.</li>
+              </ul>
+            </div>
+
+            <button class="secondary" id="save-plan" disabled type="button">
+              Save automation to backend
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="publisher">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Publisher</p>
+            <h2>Upload a video to YouTube</h2>
+          </div>
+          <p class="section-copy">
+            This starter supports direct uploads through the connected Google
+            account. It requests the <code>youtube.upload</code> scope in
+            addition to read-only channel access.
+          </p>
+        </div>
+
+        <div class="planner-grid">
+          <form class="planner-form" id="publish-form">
+            <label>
+              Video file
+              <input type="file" id="video-file" name="videoFile" accept="video/*" required />
+            </label>
+
+            <label>
+              Video title
+              <input
+                type="text"
+                id="publish-title"
+                name="title"
+                placeholder="How I automated my YouTube workflow"
+                required
+              />
+            </label>
+
+            <label>
+              Description
+              <textarea
+                id="publish-description"
+                name="description"
+                rows="5"
+                placeholder="Describe the video, add context, and include your CTA."
+              ></textarea>
+            </label>
+
+            <label>
+              Tags
+              <input
+                type="text"
+                id="publish-tags"
+                name="tags"
+                placeholder="automation, youtube, ai"
+              />
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Category ID
+                <input type="text" id="publish-category" name="categoryId" value="22" />
+              </label>
+
+              <label>
+                Privacy
+                <select id="publish-privacy" name="privacyStatus">
+                  <option value="private">Private</option>
+                  <option value="unlisted">Unlisted</option>
+                  <option value="public">Public</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Scheduled publish time
+              <input type="datetime-local" id="publish-at" name="publishAt" />
+            </label>
+            <p class="form-note" id="schedule-feedback">
+              Leave this empty for an immediate upload, or choose a future time to schedule publication.
+            </p>
+
+            <div class="toggle-list">
+              <label><input type="checkbox" id="notify-subscribers" name="notifySubscribers" checked /> Notify subscribers</label>
+              <label><input type="checkbox" id="made-for-kids" name="madeForKids" /> Mark as made for kids</label>
+            </div>
+
+            <button class="primary" id="publish-button" type="submit">
+              Upload video
+            </button>
+            <p class="form-note" id="publish-feedback">
+              Connect a channel with upload access before publishing.
+            </p>
+          </form>
+
+          <div class="plan-output">
+            <div class="plan-intro">
+              <div class="pill-row">
+                <span class="pill">Publish status</span>
+                <span class="pill subtle" id="publish-source">Waiting</span>
+              </div>
+              <h3 id="publish-result-title">No upload started yet</h3>
+              <p id="publish-result-summary">
+                Once a video uploads successfully, the app will show the YouTube
+                video ID, privacy state, and a direct watch link here.
+              </p>
+            </div>
+
+            <div class="progress-panel">
+              <div class="progress-meta">
+                <strong id="publish-progress-label">Idle</strong>
+                <span id="publish-progress-value">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="publish-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="next-steps-card">
+              <h4>Upload notes</h4>
+              <ul id="publish-notes" class="stack-list">
+                <li>The browser form currently sends the file to the Node backend first.</li>
+                <li>This starter is best for development-sized uploads, not huge production files yet.</li>
+                <li>Unverified API projects may have uploaded videos forced to private by YouTube.</li>
+              </ul>
+            </div>
+
+            <div class="next-steps-card" id="publish-result-card">
+              <h4>Latest upload result</h4>
+              <ul id="publish-result-list" class="stack-list empty-state">
+                <li>No upload result yet.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="recipes">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Starter modes</p>
+            <h2>Choose a workflow pattern that fits your channel</h2>
+          </div>
+        </div>
+
+        <div class="recipe-grid" id="recipe-grid"></div>
+      </section>
+
+      <section class="section" id="api-setup">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Setup guide</p>
+            <h2>What users need to connect</h2>
+          </div>
+          <p class="section-copy">
+            This app surfaces the links inside the UI, but the backend still
+            expects credentials to be configured server-side.
+          </p>
+        </div>
+
+        <div class="api-grid" id="setup-grid">
+          <article class="api-card">
+            <span class="pill">Required</span>
+            <h3>OpenAI API</h3>
+            <p>Needed for live titles, hooks, scripts, descriptions, and prompt generation.</p>
+            <div class="link-row">
+              <a href="https://platform.openai.com/developer-quickstart" target="_blank" rel="noreferrer">
+                Quickstart
+              </a>
+              <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">
+                API keys
+              </a>
+            </div>
+          </article>
+
+          <article class="api-card">
+            <span class="pill">Required</span>
+            <h3>YouTube Data API v3</h3>
+            <p>Needed for channel reads, metadata, playlist flows, and future publishing automation.</p>
+            <div class="link-row">
+              <a href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noreferrer">
+                Overview
+              </a>
+              <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noreferrer">
+                Enable API
+              </a>
+            </div>
+          </article>
+
+          <article class="api-card">
+            <span class="pill">Uploads</span>
+            <h3>Google OAuth 2.0</h3>
+            <p>Needed when users connect their own YouTube channels for upload or management actions.</p>
+            <div class="link-row">
+              <a href="https://developers.google.com/youtube/v3/guides/authentication" target="_blank" rel="noreferrer">
+                OAuth guide
+              </a>
+              <a href="https://developers.google.com/workspace/guides/configure-oauth-consent" target="_blank" rel="noreferrer">
+                Consent screen
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="setup-console">
+          <div>
+            <span class="pill subtle">Quickstart</span>
+            <h3>Local startup for real app mode</h3>
+            <p>
+              The backend powers generation, saved automations, and integration
+              checks. Opening the HTML file directly is fine for design review,
+              but not for server features.
+            </p>
+          </div>
+          <div class="command-stack">
+            <code>cp .env.example .env</code>
+            <code>npm start</code>
+            <code>Open http://localhost:3000</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lower-grid">
+        <div>
+          <div class="section-heading compact">
+            <p class="eyebrow">Saved systems</p>
+            <h2>Persisted automations</h2>
+          </div>
+          <div id="saved-automations" class="saved-list empty-panel">
+            No automations saved yet.
+          </div>
+        </div>
+
+        <div>
+          <div class="section-heading compact">
+            <p class="eyebrow">Real app notes</p>
+            <h2>What this starter already does</h2>
+          </div>
+          <div class="checklist-panel">
+            <label><input type="checkbox" checked disabled /> Backend server with JSON API routes</label>
+            <label><input type="checkbox" checked disabled /> Persistent saved automations on disk</label>
+            <label><input type="checkbox" checked disabled /> Live integration status cards</label>
+            <label><input type="checkbox" checked disabled /> OpenAI-ready generation endpoint</label>
+            <label><input type="checkbox" disabled /> OAuth callback and token storage</label>
+            <label><input type="checkbox" disabled /> YouTube upload and scheduling worker</label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
